@@ -87,3 +87,15 @@ nav a.active{color:var(--blue);text-decoration:underline;text-underline-offset:6
 .scan p{font-size:.9rem;color:var(--muted);margin-top:8px;min-height:3em}
 @media print{.anim .reveal{opacity:1;transform:none}}
 .anim figure:not(.seen) .strip *{animation-play-state:paused!important}
+
+/* ---------- Hover 3 tombol kontak ---------- */
+.actions .btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .25s,box-shadow .25s,color .25s,border-color .25s}
+.actions .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.actions .btn:is(:hover,:focus-visible){transform:translateY(-3px);box-shadow:0 10px 22px #0005;text-decoration:none}
+.actions .btn:is(:hover,:focus-visible)::before{transform:scaleX(1)}
+.actions .btn:not(.primary):is(:hover,:focus-visible){color:var(--ink);border-color:#fff}
+/* WhatsApp: kilau melintas */
+.actions .btn.primary::before{width:40%;z-index:0;background:linear-gradient(100deg,transparent,#ffffffb0,transparent);transform:translateX(-120%);transition:none}
+.actions .btn.primary:is(:hover,:focus-visible)::before{transform:translateX(300%);transition:transform .7s}
+.actions .btn:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.actions .btn,.actions .btn::before{transition:none!important}.actions .btn.primary::before{display:none}}
