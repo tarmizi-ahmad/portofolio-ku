@@ -54,3 +54,36 @@ section{padding:48px 0}
 .axis span:nth-child(2),.axis span:nth-child(4){display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- Animasi ---------- */
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--amber);transform-origin:left;transform:scaleX(0)}
+nav a.active{color:var(--blue);text-decoration:underline;text-underline-offset:6px}
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #0004}
+#replay{float:right;color:#fff;border-color:#ffffff50;font-size:13px;padding:3px 10px}
+.strip li{border-radius:4px;transition:background .2s}
+.strip li:hover{background:#ffffff0d}
+.strip li:hover i{filter:brightness(1.25)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes appear{from{opacity:0;transform:translateX(-10px)}}
+@keyframes glow{50%{box-shadow:0 0 0 6px #f2b13440}}
+.anim .hero .wrap>*:not(figure){animation:rise .7s both}
+.anim .hero .role{animation-delay:.1s!important}
+.anim .hero .lead{animation-delay:.2s!important}
+.anim .hero .actions{animation-delay:.3s!important}
+.anim .hero .avail{animation-delay:.4s!important}
+/* bar tumbuh berurutan, dari pekerjaan terlama ke terbaru */
+.anim .strip i{transform-origin:left;animation:grow .8s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(.5s + var(--i)*.55s)}
+.anim .who{animation:appear .5s both;animation-delay:calc(.4s + var(--i)*.55s)}
+.anim .strip li:first-child i{animation:grow .8s both calc(.5s + var(--i)*.55s),glow 2s ease-in-out 4s infinite}
+.anim .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.anim .reveal.shown{opacity:1;transform:none}
+.scan{margin-top:16px;max-width:360px}
+.scan div{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.scan i{aspect-ratio:1;border-radius:3px;background:var(--line);transition:background .35s,transform .35s}
+.scan i.on{background:var(--blue);transform:scale(1.15)}
+.scan i.err{background:var(--amber);transform:scale(1.25)}
+.scan p{font-size:.9rem;color:var(--muted);margin-top:8px;min-height:3em}
+@media print{.anim .reveal{opacity:1;transform:none}}
+.anim figure:not(.seen) .strip *{animation-play-state:paused!important}
