@@ -117,3 +117,17 @@ nav a.active{color:var(--blue);text-decoration:underline;text-underline-offset:6
 .contact li:nth-child(3){--icon:var(--i-user)}
 .contact li:nth-child(4){--icon:var(--i-code)}
 @media(prefers-reduced-motion:reduce){.actions [download]::after{animation:none!important}}
+
+/* ---------- Foto profil ---------- */
+.hero .wrap{display:grid;grid-template-columns:1fr 290px;column-gap:56px;align-items:start}
+.hero .wrap>*{grid-column:1}
+.hero .wrap>figure{grid-column:1/-1}
+.hero .wrap>.photo{grid-column:2;grid-row:1/span 5;align-self:center;position:relative;margin:0 6px 14px 0}
+.photo::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:3px solid var(--amber);border-radius:10px}
+.photo img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:10px;background:#1b4468;box-shadow:0 18px 40px #0006}
+.anim .hero .photo{animation:rise .8s .15s both}
+@media(max-width:700px){
+.hero .wrap{display:block}
+.hero .wrap>.photo{width:132px;margin:0 0 28px}
+.photo::before{inset:8px -8px -8px 8px;border-width:2px}
+}
