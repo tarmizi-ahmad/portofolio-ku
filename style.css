@@ -131,3 +131,7 @@ nav a.active{color:var(--blue);text-decoration:underline;text-underline-offset:6
 .hero .wrap>.photo{width:132px;margin:0 0 28px}
 .photo::before{inset:8px -8px -8px 8px;border-width:2px}
 }
+
+/* ---------- Lama kerja ---------- */
+.when .dur{display:block;margin-top:2px;font-weight:400;color:var(--muted)}
+.total{margin:-14px 0 24px;font-weight:600;color:var(--ink)}
